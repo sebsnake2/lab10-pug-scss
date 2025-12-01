@@ -1,0 +1,38 @@
+include ../includes/mixins.pug
+
+-
+  const works = [
+    { src: '/src/assets/images/Tag mockup.jpeg',     alt: 'Tag mockup' },
+    { src: '/src/assets/images/Logo mockup.jpg',     alt: 'Logo mockup' },
+    { src: '/src/assets/images/CD cover.jpg',        alt: 'CD cover' },
+    { src: '/src/assets/images/Packaging.jpg',       alt: 'Packaging' },
+    {
+      type: 'profile',
+      modifier: 'profile-card',
+      avatar: '/src/assets/images/profile-avatar.avif',
+      avatarAlt: 'Amanda Seyfried',
+      name: 'AMANDA SEYFRIED',
+      handle: '@contactaddress'
+    },
+    { src: '/src/assets/images/Brochure.jpg',        alt: 'Brochure' },
+    { src: '/src/assets/images/Wall logo.jpg',       alt: 'Wall logo' },
+    { src: '/src/assets/images/Business card.webp',  alt: 'Business card' },
+    { src: '/src/assets/images/Fabric logo.avif',    alt: 'Fabric logo' },
+  ];
+
+section.hero#about
+  .container
+    h1 We're Keepsake, a digital &amp; branding agency
+    p
+      | Specializing in web design, poster, motion video, based in London.
+      | We love to turn ideas into beautiful things.
+
+section.section.works#works
+  .container
+    header.section-header
+      h2 Our awesome works
+      a.btn-outline(href="#") Filter portfolio
+
+    .works-grid
+      each work in works
+        +workCard(work)

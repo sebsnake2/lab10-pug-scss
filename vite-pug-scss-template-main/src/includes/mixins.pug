@@ -1,0 +1,48 @@
+// навігація
+mixin navMenu(items)
+  nav.main-nav
+    ul.nav-list
+      each item in items
+        li
+          if item.isButton
+            a.nav-link.btn-small(href=item.href)= item.label
+          else
+            a.nav-link(href=item.href)= item.label
+
+// картка роботи
+mixin workCard(work)
+  article.work-card(class=work.modifier)
+    if work.type === 'profile'
+      .profile-avatar
+        img(src=work.avatar, alt=work.avatarAlt)
+      h3.profile-name= work.name
+      p.profile-handle= work.handle
+      .profile-actions
+        button.btn-ghost Share
+        button.btn-ghost Follow
+    else
+      img(src=work.src, alt=work.alt)
+
+// сервіс
+mixin serviceCard(service)
+  article.service-card
+    .service-icon= service.icon
+    h3= service.title
+    p.text-box= service.text
+
+// картка статті
+mixin journalCard(article)
+  article.journal-card
+    img(src=article.src, alt=article.alt)
+    .journal-body
+      p.journal-meta= article.meta
+      h3.journal-title= article.title
+      p.journal-text.text-box= article.text
+
+// соціальні іконки
+mixin socialList(links)
+  ul.social
+    each link in links
+      li
+        a(href=link.href)
+          img(src=link.icon, alt=link.alt)

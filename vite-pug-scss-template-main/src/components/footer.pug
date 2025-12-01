@@ -1,0 +1,14 @@
+include ../includes/mixins.pug
+
+-
+  const socialLinks = [
+    { href: '#', icon: '/src/assets/icons/rss.png',       alt: 'RSS' },
+    { href: '#', icon: '/src/assets/icons/facebook.png',  alt: 'Facebook' },
+    { href: '#', icon: '/src/assets/icons/twitter.png',   alt: 'Twitter' },
+    { href: '#', icon: '/src/assets/icons/pinterest.png', alt: 'Pinterest' },
+  ];
+
+footer.site-footer#contact
+  .container.footer-inner
+    p © 2014 Keepsake. All rights reserved.
+    +socialList(socialLinks)

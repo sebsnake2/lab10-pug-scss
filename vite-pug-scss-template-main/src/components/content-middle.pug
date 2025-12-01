@@ -1,0 +1,38 @@
+include ../includes/mixins.pug
+
+-
+  const services = [
+    {
+      icon: '🖥',
+      title: 'Web design',
+      text: 'Donec elit non mi porta gravida eget metus. Mauris non magna. Maecenas vel leo quam. Pellentesque ornare sem porta.'
+    },
+    {
+      icon: '🎬',
+      title: 'Motion video',
+      text: 'Aenean lacinia bibendum nulla sed consectetur. Sed posuere consectetur est at lobortis.'
+    },
+    {
+      icon: '🖨',
+      title: 'Print design',
+      text: 'Maecenas sed diam eget risus varius blandit sit amet non magna. Nullam id dolor id nibh ultricies.'
+    },
+    {
+      icon: '❤️',
+      title: 'Illustration',
+      text: 'Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus.'
+    },
+  ];
+
+section.cta
+  .container
+    p Would you love to work with us?
+    a.btn-primary(href="#contact") Contact us
+
+section.section.services#services
+  .container
+    header.section-header
+      h2 What do we do
+    .services-grid
+      each service in services
+        +serviceCard(service)

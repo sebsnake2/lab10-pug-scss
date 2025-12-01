@@ -1,0 +1,21 @@
+doctype html
+html(lang="uk")
+  include ../includes/head.pug
+
+  body
+    // HEADER
+    include ../components/header.pug
+
+    main
+      // відступ під fixed-header
+      .header-spacer#home
+
+      // HERO + OUR WORKS
+      include ../components/content-top.pug
+
+      // CTA + SERVICES
+      include ../components/content-middle.pug
+
+      // JOURNAL + FOOTER
+      include ../components/content-bottom.pug
+      include ../components/footer.pug

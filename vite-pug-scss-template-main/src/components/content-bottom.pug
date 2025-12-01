@@ -1,0 +1,41 @@
+include ../includes/mixins.pug
+
+-
+  const articles = [
+    {
+      src: '/src/assets/images/Article 1.webp',
+      alt: 'Article 1',
+      meta: 'Oct 13, 2014 / Identity',
+      title: 'Sollicitudin tortor inceptos',
+      text: 'Maecenas faucibus mollis interdum. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus.'
+    },
+    {
+      src: '/src/assets/images/Article 2.webp',
+      alt: 'Article 2',
+      meta: 'Oct 23, 2014 / Branding',
+      title: 'Amet inceptos fringilla fusce',
+      text: 'Donec ullamcorper nulla non metus auctor fringilla. Nullam id dolor id nibh ultricies vehicula ut id elit.'
+    },
+    {
+      src: '/src/assets/images/Article 3.jpeg',
+      alt: 'Article 3',
+      meta: 'Sep 19, 2014 / Identity',
+      title: 'Cursus malesuada justo',
+      text: 'Maecenas faucibus mollis interdum. Cum sociis natoque penatibus et magnis dis parturient montes.'
+    },
+    {
+      src: '/src/assets/images/Article 4.avif',
+      alt: 'Article 4',
+      meta: 'Sep 27, 2014 / Branding',
+      title: 'Ornare cursus bibendum purus',
+      text: 'Maecenas faucibus mollis interdum. Nullam id dolor id nibh ultricies vehicula.'
+    },
+  ];
+
+section.section.journal#journal
+  .container
+    header.section-header
+      h2 From the journal
+    .journal-grid
+      each article in articles
+        +journalCard(article)
